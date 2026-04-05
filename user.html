@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Furni - My Profile</title>
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #3b5d50 0%, #2f4b40 100%);
+            padding: 60px 0;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #f9bf29;
+            object-fit: cover;
+        }
+        
+        .profile-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-right: 1px solid #e5e5e5;
+        }
+        
+        .stat-item:last-child {
+            border-right: none;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3b5d50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #6a6a6a;
+            font-size: 14px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .profile-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2f2f2f;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-label {
+            width: 120px;
+            color: #6a6a6a;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            flex: 1;
+            color: #2f2f2f;
+            font-weight: 500;
+        }
+        
+        .info-action {
+            color: #3b5d50;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        
+        .info-action:hover {
+            color: #f9bf29;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: 0.3s all ease;
+        }
+        
+        .order-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .order-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .order-details {
+            flex: 1;
+        }
+        
+        .order-title {
+            font-weight: 600;
+            color: #2f2f2f;
+            margin-bottom: 5px;
+        }
+        
+        .order-meta {
+            font-size: 14px;
+            color: #6a6a6a;
+        }
+        
+        .order-price {
+            font-weight: 700;
+            color: #3b5d50;
+            font-size: 18px;
+        }
+        
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-shipped {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .status-processing {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .wishlist-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .wishlist-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .wishlist-details {
+            flex: 1;
+        }
+        
+        .wishlist-title {
+            font-weight: 600;
+            color: #2f2f2f;
+            margin-bottom: 5px;
+        }
+        
+        .wishlist-price {
+            color: #3b5d50;
+            font-weight: 700;
+        }
+        
+        .btn-outline-success-custom {
+            border: 2px solid #3b5d50;
+            color: #3b5d50;
+            border-radius: 30px;
+            padding: 8px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-outline-success-custom:hover {
+            background: #3b5d50;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #e5e5e5;
+                margin-bottom: 15px;
+            }
+            
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+            
+            .info-row {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .order-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Furni<span>.</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni"
+                aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarsFurni">
+                <ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li><a class="nav-link" href="about.html">About us</a></li>
+                    <li><a class="nav-link" href="services.html">Services</a></li>
+                    <li><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li><a class="nav-link" href="contact.html">Contact us</a></li>
+                </ul>
+
+                <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+                    <li class="active"><a class="nav-link" href="user.html"><img src="images/user.svg"></a></li>
+                    <li><a class="nav-link" href="cart.html"><img src="images/cart.svg"></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="container text-center">
+            <img src="images/person_1.jpg" alt="Profile" class="profile-avatar mb-3">
+            <h2 class="fw-bold mb-2">Maria Jones</h2>
+            <p class="mb-0 opacity-75">maria.jones@example.com</p>
+            <p class="opacity-75">Member since January 2024</p>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="container mb-5">
+        <!-- Stats -->
+        <div class="profile-stats">
+            <div class="row">
+                <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Wishlist Items</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Reviews</div>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Coupons</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left Column - Profile Info -->
+            <div class="col-lg-4">
+                <!-- Personal Information -->
+                <div class="profile-card">
+                    <h3 class="profile-card-title">Personal Information</h3>
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">Maria Jones</span>
+                        <a href="#" class="info-action"><i class="fa-regular fa-pen-to-square"></i></a>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">maria.jones@example.com</span>
+                        <a href="#" class="info-action"><i class="fa-regular fa-pen-to-square"></i></a>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">+1 234 567 890</span>
+                        <a href="#" class="info-action"><i class="fa-regular fa-pen-to-square"></i></a>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Birthday</span>
+                        <span class="info-value">March 15, 1990</span>
+                        <a href="#" class="info-action"><i class="fa-regular fa-pen-to-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="profile-card">
+                    <h3 class="profile-card-title">Shipping Address</h3>
+                    <div class="info-row">
+                        <span class="info-label">Address</span>
+                        <span class="info-value">123 Main Street</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">City</span>
+                        <span class="info-value">New York, NY 10001</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Country</span>
+                        <span class="info-value">United States</span>
+                    </div>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-outline-success-custom w-100 text-light">Edit Address</a>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="profile-card">
+                    <h3 class="profile-card-title">Payment Methods</h3>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fa-brands fa-cc-visa fs-2 me-3" style="color: #1a1f71;"></i>
+                        <div class="flex-grow-1">
+                            <strong>Visa ending in 4242</strong>
+                            <p class="text-secondary small mb-0">Expires 12/25</p>
+                        </div>
+                        <a href="#" class="info-action"><i class="fa-regular fa-trash-can"></i></a>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fa-brands fa-cc-mastercard fs-2 me-3" style="color: #eb001b;"></i>
+                        <div class="flex-grow-1">
+                            <strong>Mastercard ending in 5555</strong>
+                            <p class="text-secondary small mb-0">Expires 08/24</p>
+                        </div>
+                        <a href="#" class="info-action"><i class="fa-regular fa-trash-can"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-outline-success-custom w-100 text-light">Add New Card</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Orders & Wishlist -->
+            <div class="col-lg-8">
+                <!-- Recent Orders -->
+                <div class="profile-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="profile-card-title mb-0">Recent Orders</h3>
+                        <a href="#" class="text-decoration-none" style="color: #3b5d50;">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                    
+                    <!-- Order 1 -->
+                    <div class="order-item">
+                        <img src="images/product-1.png" alt="Product" class="order-img">
+                        <div class="order-details">
+                            <h5 class="order-title">Nordic Chair</h5>
+                            <p class="order-meta mb-1">Order #12345 • Dec 15, 2024</p>
+                            <p class="order-meta">Quantity: 2</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="order-price mb-2">$100.00</div>
+                            <span class="order-status status-delivered">Delivered</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Order 2 -->
+                    <div class="order-item">
+                        <img src="images/product-2.png" alt="Product" class="order-img">
+                        <div class="order-details">
+                            <h5 class="order-title">Kruzo Aero Chair</h5>
+                            <p class="order-meta mb-1">Order #12344 • Dec 10, 2024</p>
+                            <p class="order-meta">Quantity: 1</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="order-price mb-2">$78.00</div>
+                            <span class="order-status status-shipped">Shipped</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Order 3 -->
+                    <div class="order-item">
+                        <img src="images/product-3.png" alt="Product" class="order-img">
+                        <div class="order-details">
+                            <h5 class="order-title">Ergonomic Chair</h5>
+                            <p class="order-meta mb-1">Order #12343 • Dec 5, 2024</p>
+                            <p class="order-meta">Quantity: 1</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="order-price mb-2">$43.00</div>
+                            <span class="order-status status-processing">Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wishlist -->
+                <div class="profile-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="profile-card-title mb-0">My Wishlist</h3>
+                        <a href="#" class="text-decoration-none" style="color: #3b5d50;">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                    
+                    <!-- Wishlist Item 1 -->
+                    <div class="wishlist-item">
+                        <img src="images/product-1.png" alt="Product" class="wishlist-img">
+                        <div class="wishlist-details">
+                            <h5 class="wishlist-title">Nordic Chair</h5>
+                            <p class="wishlist-price">$50.00</p>
+                        </div>
+                        <a href="cart.html" class="btn btn-sm" style="background-color: #3b5d50; color: white; border-radius: 30px; padding: 8px 20px;">
+                            <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                        </a>
+                    </div>
+                    
+                    <!-- Wishlist Item 2 -->
+                    <div class="wishlist-item">
+                        <img src="images/product-2.png" alt="Product" class="wishlist-img">
+                        <div class="wishlist-details">
+                            <h5 class="wishlist-title">Kruzo Aero Chair</h5>
+                            <p class="wishlist-price">$78.00</p>
+                        </div>
+                        <a href="cart.html" class="btn btn-sm" style="background-color: #3b5d50; color: white; border-radius: 30px; padding: 8px 20px;">
+                            <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                        </a>
+                    </div>
+                    
+                    <!-- Wishlist Item 3 -->
+                    <div class="wishlist-item">
+                        <img src="images/product-3.png" alt="Product" class="wishlist-img">
+                        <div class="wishlist-details">
+                            <h5 class="wishlist-title">Ergonomic Chair</h5>
+                            <p class="wishlist-price">$43.00</p>
+                        </div>
+                        <a href="cart.html" class="btn btn-sm" style="background-color: #3b5d50; color: white; border-radius: 30px; padding: 8px 20px;">
+                            <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Reviews -->
+                <div class="profile-card">
+                    <h3 class="profile-card-title">Recent Reviews</h3>
+                    
+                    <!-- Review 1 -->
+                    <div class="d-flex mb-4">
+                        <img src="images/product-1.png" alt="Product" style="width: 60px; height: 60px; border-radius: 10px; object-fit: cover; margin-right: 15px;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="fw-semibold mb-0">Nordic Chair</h6>
+                                <div class="text-warning">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-secondary small mb-1">Great quality and comfortable chair. Highly recommended!</p>
+                            <p class="text-secondary small">December 10, 2024</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 2 -->
+                    <div class="d-flex">
+                        <img src="images/product-2.png" alt="Product" style="width: 60px; height: 60px; border-radius: 10px; object-fit: cover; margin-right: 15px;">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="fw-semibold mb-0">Kruzo Aero Chair</h6>
+                                <div class="text-warning">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-secondary small mb-1">Perfect for home office. Very ergonomic!</p>
+                            <p class="text-secondary small">December 5, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container relative">
+            <div class="sofa-img">
+                <img src="images/sofa.png" alt="Image" class="img-fluid">
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="subscription-form">
+                        <h3 class="d-flex align-items-center"><span class="me-1"><img src="images/envelope-outline.svg"
+                                    alt="Image" class="img-fluid"></span><span>Subscribe to Newsletter</span></h3>
+
+                        <form action="#" class="row g-3">
+                            <div class="col-auto">
+                                <input type="text" class="form-control" placeholder="Enter your name">
+                            </div>
+                            <div class="col-auto">
+                                <input type="email" class="form-control" placeholder="Enter your email">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary">
+                                    <span class="fa fa-paper-plane"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4">
+                    <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Furni<span>.</span></a></div>
+                    <p class="mb-4">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus
+                        malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.
+                        Pellentesque habitant</p>
+
+                    <ul class="list-unstyled custom-social">
+                        <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+                        <li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
+                        <li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+                        <li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="row links-wrap">
+                        <div class="col-6 col-sm-6 col-md-3">
+                            <ul class="list-unstyled">
+                                <li><a href="#">About us</a></li>
+                                <li><a href="#">Services</a></li>
+                                <li><a href="#">Blog</a></li>
+                                <li><a href="#">Contact us</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-3">
+                            <ul class="list-unstyled">
+                                <li><a href="#">Support</a></li>
+                                <li><a href="#">Knowledge base</a></li>
+                                <li><a href="#">Live chat</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-3">
+                            <ul class="list-unstyled">
+                                <li><a href="#">Jobs</a></li>
+                                <li><a href="#">Our team</a></li>
+                                <li><a href="#">Leadership</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-3">
+                            <ul class="list-unstyled">
+                                <li><a href="#">Nordic Chair</a></li>
+                                <li><a href="#">Kruzo Aero</a></li>
+                                <li><a href="#">Ergonomic Chair</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top copyright">
+                <div class="row pt-4">
+                    <div class="col-lg-6">
+                        <p class="mb-2 text-center text-lg-start">Copyright &copy;
+                            <script>document.write(new Date().getFullYear());</script>. All Rights Reserved. &mdash;
+                            Designed with love by <a href="https://untree.co">Untree.co</a> Distributed By <a
+                                href="https://themewagon.com">ThemeWagon</a>
+                        </p>
+                    </div>
+
+                    <div class="col-lg-6 text-center text-lg-end">
+                        <ul class="list-unstyled d-inline-flex ms-auto">
+                            <li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
