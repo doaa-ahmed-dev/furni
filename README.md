@@ -1,4 +1,4 @@
-# furni-
+# furni
 
 A multi-page front end for a furniture store, built on the Furni template with Bootstrap 5.
 
